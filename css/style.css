@@ -164,6 +164,19 @@ ul,ol{margin:0;padding:0;list-style:none}
 .manifesto__text{font-family:var(--f-display);font-size:clamp(1.8rem,3.3vw,3.1rem);font-weight:600;line-height:1.14;letter-spacing:-.02em}
 .manifesto__text .w{color:rgba(42,26,53,.16);transition:color .25s}
 .manifesto__text .w.on{color:var(--ink)}
+.manifesto__main{display:flex;flex-direction:column;gap:clamp(2.5rem,4vw,3.5rem)}
+.manifesto__gallery{display:grid;grid-template-columns:1.1fr .9fr;gap:1.2rem;align-items:start}
+.mg{margin:0}
+.mg img{width:100%;object-fit:cover}
+.mg--a img{aspect-ratio:4/3;clip-path:polygon(0 0,100% 0,100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.mg--b{margin-top:2.5rem}
+.mg--b img{aspect-ratio:1/1;object-position:30% 50%;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+.mg figcaption{font-size:var(--fs-sm);color:var(--muted-l);margin-top:.8rem;max-width:32ch}
+.manifesto__cta{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;padding-top:1.8rem;border-top:1.5px solid var(--ink)}
+.manifesto__cta p{font-family:var(--f-display);font-size:var(--fs-lg);font-weight:700;letter-spacing:-.01em;max-width:22ch;line-height:1.2}
+.manifesto__cta .btn{color:var(--purple)}
+.manifesto__cta .btn:hover{background:var(--purple);color:var(--white);border-color:var(--purple)}
+.manifesto__aside{position:sticky;top:6rem}
 .manifesto__photo{margin:0}
 .manifesto__photo img{width:100%;aspect-ratio:4/5;object-fit:cover;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)*2),calc(100% - var(--cut)*2) 100%,0 100%)}
 .manifesto__photo figcaption{font-size:var(--fs-sm);color:var(--muted-l);margin-top:.9rem;max-width:36ch}
@@ -475,7 +488,15 @@ ul,ol{margin:0;padding:0;list-style:none}
   .hero__stats li:nth-child(even){border-left:1px solid var(--line-d)}
 
   .manifesto__wrap{grid-template-columns:1fr}
+  .manifesto__aside{position:static}
   .manifesto__text{font-size:1.65rem}
+  .manifesto__gallery{grid-template-columns:1fr;gap:2rem}
+  .mg--b{margin-top:0}
+  .mg--b img{aspect-ratio:4/3}
+  .mg figcaption{margin-left:auto;margin-right:auto}
+  .manifesto__cta{flex-direction:column;justify-content:center}
+  .manifesto__cta p{margin:0 auto}
+  .manifesto__cta .btn{width:100%;max-width:380px;white-space:normal}
   .manifesto__pillars li{padding:1.1rem 0}
   .manifesto__pillars li::before{position:static;display:block;margin:0 auto .5rem}
   .gonio__label{display:none}
