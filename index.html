@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reactive Fisioterapia · Reativando vidas e superando limites</title>
+<meta name="description" content="Centro de excelência em fisioterapia, reabilitação, prevenção e saúde do movimento em Brasília. 6 unidades, 23 especialidades, mais de 25 anos de experiência clínica.">
+<meta name="theme-color" content="#1B0B26">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%235C1F7A'/%3E%3Ccircle cx='32' cy='18' r='7' fill='%23F4B122'/%3E%3Crect x='27' y='30' width='10' height='22' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+<!-- ============ LOADER ============ -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__stage">
+    <span class="loader__dot"></span>
+    <span class="loader__track"></span>
+  </div>
+  <p class="loader__count"><span id="loadNum">0</span>°</p>
+  <p class="loader__hint">calibrando amplitude de movimento</p>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#topo" class="nav__logo" aria-label="Reactive Fisioterapia, início">
+    <img src="img/logo.png" alt="Reactive Fisioterapia" width="140" height="51">
+  </a>
+  <nav class="nav__links" aria-label="Principal">
+    <a href="#mapa">Onde dói</a>
+    <a href="#especialidades">Especialidades</a>
+    <a href="#lab">Lab de performance</a>
+    <a href="#unidades">Unidades</a>
+    <a href="#depoimentos">Pacientes</a>
+  </nav>
+  <button class="btn btn--amber nav__cta" data-open-form>Agendar avaliação</button>
+  <button class="nav__burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+</header>
+
+<div class="mmenu" id="mobileMenu" aria-hidden="true">
+  <nav aria-label="Menu móvel">
+    <a href="#mapa">Onde dói</a>
+    <a href="#especialidades">Especialidades</a>
+    <a href="#lab">Lab de performance</a>
+    <a href="#jornada">Como tratamos</a>
+    <a href="#unidades">Unidades</a>
+    <a href="#depoimentos">Pacientes</a>
+  </nav>
+  <button class="btn btn--amber" data-open-form>Agendar avaliação</button>
+</div>
+
+<main id="topo">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <p class="hero__kicker"><span class="pulse-dot"></span> 6 unidades em Brasília, inclusive dentro da Arena BRB Mané Garrincha</p>
+      <h1 class="hero__title" id="heroTitle">
+        <span class="line"><span class="word">Reativando</span></span>
+        <span class="line"><span class="word">vidas,</span> <span class="word word--outline">superando</span></span>
+        <span class="line"><span class="word">limites.</span></span>
+      </h1>
+      <p class="hero__lead">Fisioterapia, reabilitação e saúde do movimento baseadas em evidência. Avaliamos como o seu corpo se move hoje para desenhar o caminho até onde você quer chegar.</p>
+      <div class="hero__actions">
+        <button class="btn btn--amber btn--lg" data-open-form>Agendar minha avaliação</button>
+        <a href="#mapa" class="btn btn--ghost btn--lg">Mostrar onde dói</a>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <figure class="hero__photo">
+        <img src="img/physio-session.jpg" alt="Fisioterapeuta da Reactive orientando paciente no aparelho de pilates" width="1190" height="790">
+      </figure>
+      <!-- goniômetro -->
+      <svg class="gonio" viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <path id="gonioText" d="M200,200 m-168,0 a168,168 0 1,1 336,0 a168,168 0 1,1 -336,0"/>
+        </defs>
+        <circle cx="200" cy="200" r="190" class="gonio__ring"/>
+        <g class="gonio__ticks" id="gonioTicks"></g>
+        <text class="gonio__label"><textPath href="#gonioText">amplitude de movimento · força · equilíbrio · performance · qualidade de vida · </textPath></text>
+        <g class="gonio__arm" id="gonioArm">
+          <line x1="200" y1="200" x2="200" y2="22"/>
+          <circle cx="200" cy="22" r="9"/>
+        </g>
+        <circle cx="200" cy="200" r="6" class="gonio__hub"/>
+      </svg>
+      <div class="hero__degree"><span id="degNum">0</span>°<small>de volta ao seu movimento</small></div>
+    </div>
+  </div>
+
+  <ul class="hero__stats" aria-label="Números da Reactive">
+    <li><strong data-count="25" data-prefix="+">0</strong><span>anos de experiência clínica</span></li>
+    <li><strong data-count="5" data-prefix="+" data-suffix=" mil">0</strong><span>atendimentos por mês</span></li>
+    <li><strong data-count="6">0</strong><span>unidades no DF</span></li>
+    <li><strong data-count="23">0</strong><span>especialidades</span></li>
+  </ul>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__row">
+    <span>Ortopédica</span><i></i><span>Esportiva</span><i></i><span>Pélvica</span><i></i><span>Pilates</span><i></i><span>RPG</span><i></i><span>Osteopatia</span><i></i><span>Acupuntura</span><i></i><span>Recovery</span><i></i><span>Neurológica</span><i></i><span>Aquática</span><i></i>
+    <span>Ortopédica</span><i></i><span>Esportiva</span><i></i><span>Pélvica</span><i></i><span>Pilates</span><i></i><span>RPG</span><i></i><span>Osteopatia</span><i></i><span>Acupuntura</span><i></i><span>Recovery</span><i></i><span>Neurológica</span><i></i><span>Aquática</span><i></i>
+  </div>
+</div>
+
+<!-- ============ MANIFESTO / QUEM SOMOS ============ -->
+<section class="manifesto" id="quem-somos" aria-labelledby="manTitle">
+  <div class="manifesto__wrap">
+    <h2 class="sr-only" id="manTitle">Quem somos</h2>
+    <p class="manifesto__text" data-fill>A Reactive nasceu para reativar vidas. Unimos ciência, tecnologia e mais de 25 anos de experiência clínica para tratar cada paciente a partir de uma avaliação individual, com foco em resultado real: voltar a correr, a carregar o filho, a subir a escada sem pensar no joelho.</p>
+    <div class="manifesto__aside">
+      <figure class="manifesto__photo">
+        <img src="img/clinic-about.jpg" alt="Direção da Reactive Fisioterapia na unidade da Arena BRB Mané Garrincha" loading="lazy" width="961" height="663">
+        <figcaption>Nossa unidade dentro da Arena BRB Mané Garrincha, onde o esporte de alto rendimento acontece.</figcaption>
+      </figure>
+      <ul class="manifesto__pillars">
+        <li><b>Evidência científica</b> em cada protocolo</li>
+        <li><b>Avaliação individualizada</b> antes de qualquer sessão</li>
+        <li><b>Prevenção, reabilitação e performance</b> no mesmo lugar</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BODY MAP ============ -->
+<section class="bodymap" id="mapa" aria-labelledby="mapTitle">
+  <div class="bodymap__head">
+    <h2 class="h2" id="mapTitle">Onde está o seu limite hoje?</h2>
+    <p class="lead">Toque na região que incomoda. Mostramos as especialidades que a Reactive usa para tratar e você já agenda com a queixa preenchida.</p>
+  </div>
+
+  <div class="bodymap__grid">
+    <div class="bodymap__figure">
+      <svg viewBox="0 0 300 580" class="mocap" role="group" aria-label="Mapa do corpo com regiões clicáveis">
+        <g class="mocap__grid" aria-hidden="true">
+          <line x1="0" y1="100" x2="300" y2="100"/><line x1="0" y1="200" x2="300" y2="200"/><line x1="0" y1="300" x2="300" y2="300"/><line x1="0" y1="400" x2="300" y2="400"/><line x1="0" y1="500" x2="300" y2="500"/>
+          <line x1="150" y1="0" x2="150" y2="580" class="axis"/>
+        </g>
+        <g class="mocap__body" aria-hidden="true">
+          <circle cx="150" cy="52" r="30" class="bone-head"/>
+          <polyline points="150,84 150,118"/>
+          <polyline points="96,128 150,118 204,128"/>
+          <polyline points="96,128 80,212 72,292"/>
+          <polyline points="204,128 220,212 228,292"/>
+          <polyline points="150,118 150,196 150,268"/>
+          <polyline points="120,278 150,268 180,278"/>
+          <polyline points="120,278 114,400 110,512 92,540"/>
+          <polyline points="180,278 186,400 190,512 208,540"/>
+          <g class="joints">
+            <circle cx="150" cy="118" r="4"/><circle cx="96" cy="128" r="4"/><circle cx="204" cy="128" r="4"/>
+            <circle cx="80" cy="212" r="4"/><circle cx="220" cy="212" r="4"/><circle cx="72" cy="292" r="4"/><circle cx="228" cy="292" r="4"/>
+            <circle cx="150" cy="196" r="4"/><circle cx="150" cy="268" r="4"/><circle cx="120" cy="278" r="4"/><circle cx="180" cy="278" r="4"/>
+            <circle cx="114" cy="400" r="4"/><circle cx="186" cy="400" r="4"/><circle cx="110" cy="512" r="4"/><circle cx="190" cy="512" r="4"/>
+          </g>
+        </g>
+        <line class="mocap__scan" x1="20" y1="0" x2="280" y2="0" aria-hidden="true"/>
+        <g class="hotspots">
+          <g class="hs" data-zone="cabeca" tabindex="0" role="button" aria-label="Cabeça e sistema nervoso"><circle cx="150" cy="52" r="16"/><circle cx="150" cy="52" r="16" class="hs__ring"/></g>
+          <g class="hs" data-zone="ombro" tabindex="0" role="button" aria-label="Ombro"><circle cx="204" cy="128" r="14"/><circle cx="204" cy="128" r="14" class="hs__ring"/></g>
+          <g class="hs" data-zone="coluna" tabindex="0" role="button" aria-label="Coluna"><circle cx="150" cy="196" r="14"/><circle cx="150" cy="196" r="14" class="hs__ring"/></g>
+          <g class="hs" data-zone="pelve" tabindex="0" role="button" aria-label="Quadril e pelve"><circle cx="150" cy="268" r="14"/><circle cx="150" cy="268" r="14" class="hs__ring"/></g>
+          <g class="hs" data-zone="joelho" tabindex="0" role="button" aria-label="Joelho"><circle cx="114" cy="400" r="14"/><circle cx="114" cy="400" r="14" class="hs__ring"/></g>
+          <g class="hs" data-zone="pe" tabindex="0" role="button" aria-label="Pé e tornozelo"><circle cx="190" cy="512" r="14"/><circle cx="190" cy="512" r="14" class="hs__ring"/></g>
+        </g>
+      </svg>
+      <div class="bodymap__chips" role="group" aria-label="Momentos de vida">
+        <button class="chip" data-zone="recuperacao">Recuperação muscular</button>
+        <button class="chip" data-zone="gestacao">Gestação e pós-parto</button>
+        <button class="chip" data-zone="longevidade">60+ e mobilidade</button>
+      </div>
+    </div>
+
+    <article class="bodymap__panel" aria-live="polite">
+      <p class="panel__zone" id="zoneTag">Região selecionada</p>
+      <h3 class="panel__title" id="zoneTitle">Coluna</h3>
+      <p class="panel__desc" id="zoneDesc"></p>
+      <p class="panel__sub">Como a Reactive trata</p>
+      <ul class="panel__list" id="zoneList"></ul>
+      <button class="btn btn--amber btn--lg" id="zoneCta" data-open-form>Agendar avaliação de coluna</button>
+    </article>
+  </div>
+</section>
+
+<!-- ============ ESPECIALIDADES ============ -->
+<section class="specs" id="especialidades" aria-labelledby="specTitle">
+  <div class="specs__head">
+    <h2 class="h2" id="specTitle">23 especialidades, uma equipe que conversa entre si.</h2>
+    <p class="lead">Quando o seu caso pede mais de uma abordagem, os fisioterapeutas combinam técnicas dentro do mesmo plano de tratamento.</p>
+  </div>
+  <div class="specs__filters" role="tablist" aria-label="Filtrar especialidades">
+    <button class="filter is-active" data-cat="all" role="tab" aria-selected="true">Todas</button>
+    <button class="filter" data-cat="orto" role="tab" aria-selected="false">Ortopedia e esporte</button>
+    <button class="filter" data-cat="mulher" role="tab" aria-selected="false">Saúde da mulher</button>
+    <button class="filter" data-cat="neuro" role="tab" aria-selected="false">Neuro e longevidade</button>
+    <button class="filter" data-cat="manual" role="tab" aria-selected="false">Corpo e terapias manuais</button>
+    <button class="filter" data-cat="lab" role="tab" aria-selected="false">Avaliação e recovery</button>
+  </div>
+  <ul class="specs__list" id="specList"></ul>
+  <div class="specs__float" aria-hidden="true"><img alt="" id="floatImg"></div>
+</section>
+
+<!-- ============ LAB ============ -->
+<section class="lab" id="lab" aria-labelledby="labTitle">
+  <div class="lab__head">
+    <h2 class="h2" id="labTitle">O seu corpo em números, antes do primeiro exercício.</h2>
+    <p class="lead">Medimos força, pisada e padrão de corrida para tratar a causa da dor e não apenas o sintoma. Os painéis abaixo simulam o tipo de leitura que você recebe.</p>
+  </div>
+
+  <div class="lab__grid">
+    <article class="lab__card lab__card--run">
+      <h3>Avaliação biomecânica de corrida</h3>
+      <p>Filmagem e análise da passada para ajustar técnica, calçado e carga de treino.</p>
+      <svg viewBox="0 0 400 140" class="run-chart" aria-hidden="true">
+        <path class="run-chart__base" d="M0 110 H400"/>
+        <path class="run-chart__line" id="runLine" d=""/>
+        <circle class="run-chart__dot" id="runDot" r="6" cx="0" cy="70"/>
+      </svg>
+      <dl class="lab__metrics">
+        <div><dt>Cadência</dt><dd><span data-live="cad">172</span> passos/min</dd></div>
+        <div><dt>Contato com o solo</dt><dd><span data-live="gct">238</span> ms</dd></div>
+      </dl>
+    </article>
+
+    <article class="lab__card lab__card--dyn">
+      <h3>Dinamometria</h3>
+      <p>Medição precisa da força de cada lado para identificar assimetrias e liberar o retorno ao esporte com segurança.</p>
+      <div class="dyn">
+        <div class="dyn__row"><span>Quadríceps esquerdo</span><div class="dyn__bar"><i style="--v:.78"></i></div><b>38 kgf</b></div>
+        <div class="dyn__row"><span>Quadríceps direito</span><div class="dyn__bar"><i style="--v:.94"></i></div><b>46 kgf</b></div>
+        <div class="dyn__row"><span>Isquiotibiais esq.</span><div class="dyn__bar"><i style="--v:.62"></i></div><b>30 kgf</b></div>
+        <div class="dyn__row"><span>Isquiotibiais dir.</span><div class="dyn__bar"><i style="--v:.66"></i></div><b>32 kgf</b></div>
+      </div>
+      <p class="lab__flag">Assimetria de 17% no quadríceps: meta de tratamento abaixo de 10%.</p>
+    </article>
+
+    <article class="lab__card lab__card--baro">
+      <h3>Baropodometria</h3>
+      <p>Mapa de pressão plantar que revela como você distribui o peso ao ficar de pé e ao caminhar.</p>
+      <svg viewBox="0 0 260 220" class="feet" aria-hidden="true">
+        <defs>
+          <radialGradient id="heatA"><stop offset="0" stop-color="#EA4B5F"/><stop offset=".45" stop-color="#F4B122" stop-opacity=".85"/><stop offset="1" stop-color="#8E4FB8" stop-opacity="0"/></radialGradient>
+          <radialGradient id="heatB"><stop offset="0" stop-color="#F4B122"/><stop offset=".6" stop-color="#8E4FB8" stop-opacity=".6"/><stop offset="1" stop-color="#8E4FB8" stop-opacity="0"/></radialGradient>
+          <clipPath id="footL"><ellipse cx="80" cy="110" rx="38" ry="96"/></clipPath>
+          <clipPath id="footR"><ellipse cx="180" cy="110" rx="38" ry="96"/></clipPath>
+        </defs>
+        <ellipse cx="80" cy="110" rx="38" ry="96" class="feet__outline"/>
+        <ellipse cx="180" cy="110" rx="38" ry="96" class="feet__outline"/>
+        <g clip-path="url(#footL)">
+          <circle class="heat h1" cx="80" cy="170" r="42" fill="url(#heatA)"/>
+          <circle class="heat h2" cx="70" cy="58" r="34" fill="url(#heatB)"/>
+          <circle class="heat h3" cx="96" cy="44" r="22" fill="url(#heatB)"/>
+        </g>
+        <g clip-path="url(#footR)">
+          <circle class="heat h2" cx="180" cy="168" r="36" fill="url(#heatB)"/>
+          <circle class="heat h1" cx="190" cy="60" r="40" fill="url(#heatA)"/>
+          <circle class="heat h3" cx="166" cy="44" r="20" fill="url(#heatB)"/>
+        </g>
+      </svg>
+      <dl class="lab__metrics">
+        <div><dt>Pé esquerdo</dt><dd>48% do peso</dd></div>
+        <div><dt>Pé direito</dt><dd>52% do peso</dd></div>
+      </dl>
+    </article>
+
+    <article class="lab__card lab__card--cryo">
+      <h3>Banheira de crioterapia e recovery</h3>
+      <p>Imersão em água fria e protocolos de recuperação pós-treino e pós-lesão, os mesmos usados no esporte de alto rendimento.</p>
+      <div class="cryo">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="84" class="cryo__track"/>
+          <circle cx="100" cy="100" r="84" class="cryo__fill" id="cryoFill"/>
+        </svg>
+        <div class="cryo__read"><b id="cryoNum">36</b><span>°C na água</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ JORNADA ============ -->
+<section class="journey" id="jornada" aria-labelledby="jourTitle">
+  <div class="journey__pin">
+    <div class="journey__intro">
+      <h2 class="h2" id="jourTitle">Do primeiro dia de dor ao último dia de alta.</h2>
+      <p class="lead">Seis etapas que todo paciente Reactive percorre, com metas medidas em cada uma.</p>
+    </div>
+    <div class="journey__track">
+      <div class="journey__line"><span class="journey__runner"></span></div>
+      <ol class="journey__steps">
+        <li><span class="step__n">1</span><h3>Avaliação detalhada</h3><p>Histórico, testes funcionais e, quando indicado, exames do nosso laboratório de movimento.</p></li>
+        <li><span class="step__n">2</span><h3>Plano personalizado</h3><p>Objetivos claros e prazos realistas, escritos junto com você.</p></li>
+        <li><span class="step__n">3</span><h3>Sessões com especialistas</h3><p>Fisioterapeutas especializados na sua condição, com as técnicas certas combinadas.</p></li>
+        <li><span class="step__n">4</span><h3>Monitoramento da evolução</h3><p>Reavaliações periódicas para ajustar o plano com base em números.</p></li>
+        <li><span class="step__n">5</span><h3>Prevenção e manutenção</h3><p>Pilates, fortalecimento e recovery para a lesão não voltar.</p></li>
+        <li><span class="step__n">6</span><h3>Resultado real</h3><p>Alta com autonomia: você sabe o que fazer para continuar se movendo bem.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UNIDADES ============ -->
+<section class="units" id="unidades" aria-labelledby="unitTitle">
+  <div class="units__head">
+    <h2 class="h2" id="unitTitle">Seis endereços pelo Distrito Federal.</h2>
+    <p class="lead">Escolha a unidade mais perto da sua casa ou do seu treino.</p>
+  </div>
+  <div class="units__grid">
+    <div class="units__map">
+      <svg viewBox="0 0 600 440" aria-hidden="true" class="dfmap">
+        <g class="dfmap__contours">
+          <path d="M40 220 C 120 120, 260 80, 380 110 S 560 200, 560 260 S 430 400, 300 400 S 60 330, 40 220Z"/>
+          <path d="M80 222 C 150 145, 270 115, 375 140 S 520 210, 520 255 S 420 365, 300 365 S 100 310, 80 222Z"/>
+          <path d="M125 224 C 180 172, 275 150, 365 170 S 478 220, 478 252 S 405 330, 300 330 S 140 290, 125 224Z"/>
+        </g>
+        <path class="dfmap__lake" d="M430 150 C 470 140, 510 170, 500 205 C 492 235, 470 230, 455 255 C 440 280, 405 285, 400 260 C 396 240, 420 230, 418 205 C 416 180, 405 160, 430 150Z"/>
+        <path class="dfmap__road" d="M150 175 L 280 222 L 395 205"/>
+        <path class="dfmap__road" d="M155 255 L 280 222"/>
+        <path class="dfmap__road" d="M220 310 L 280 222"/>
+        <path class="dfmap__axis" d="M330 150 C 360 175, 370 205, 360 245 C 352 275, 335 290, 318 300"/>
+        <path class="dfmap__axis" d="M300 215 L 430 205"/>
+      </svg>
+      <button class="pin" data-unit="0" style="--x:66%;--y:36%" aria-label="Asa Norte"><span></span></button>
+      <button class="pin" data-unit="1" style="--x:58%;--y:47%" aria-label="Mané Garrincha"><span></span></button>
+      <button class="pin" data-unit="2" style="--x:47%;--y:52%" aria-label="Sudoeste"><span></span></button>
+      <button class="pin" data-unit="3" style="--x:37%;--y:70%" aria-label="Riacho Fundo I"><span></span></button>
+      <button class="pin" data-unit="4" style="--x:25%;--y:58%" aria-label="Taguatinga Sul"><span></span></button>
+      <button class="pin" data-unit="5" style="--x:25%;--y:40%" aria-label="Taguatinga Norte"><span></span></button>
+    </div>
+    <article class="unitcard" aria-live="polite">
+      <figure class="unitcard__img"><img id="unitImg" src="img/unit-asa-norte.jpg" alt="Unidade Asa Norte" loading="lazy"></figure>
+      <div class="unitcard__body">
+        <h3 id="unitName">Asa Norte</h3>
+        <p id="unitAddr">CLN 213, Edifício Florida Mall, Subsolo, Salas 2 a 8</p>
+        <a id="unitTel" href="tel:+556130321884" class="unitcard__tel">(61) 3032-1884</a>
+        <div class="unitcard__actions">
+          <button class="btn btn--amber" id="unitCta" data-open-form>Agendar nesta unidade</button>
+          <a class="btn btn--line" id="unitRoute" href="#" target="_blank" rel="noopener">Ver rota</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <ul class="units__tabs" id="unitTabs"></ul>
+</section>
+
+<!-- ============ DEPOIMENTOS ============ -->
+<section class="voices" id="depoimentos" aria-labelledby="voiceTitle">
+  <div class="voices__grid">
+    <div class="voices__head">
+      <h2 class="h2" id="voiceTitle">O que os pacientes contam no Google.</h2>
+      <div class="voices__nav">
+        <button class="round" id="vPrev" aria-label="Depoimento anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="round" id="vNext" aria-label="Próximo depoimento"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="deck" id="deck">
+      <blockquote class="deck__card">
+        <p>“Estou muito satisfeita com o atendimento! A clínica é muito boa e o tratamento foi muito eficaz. Recomendo demais!”</p>
+        <footer><span class="ava">AO</span><span><b>Ayriane Olivio</b><small>Avaliação no Google</small></span><span class="stars" aria-label="5 estrelas">★★★★★</span></footer>
+      </blockquote>
+      <blockquote class="deck__card">
+        <p>“Clínica muito boa e comprometida. Resultados incríveis de reabilitação. Profissionais de atendimento são nota 10, super recomendo.”</p>
+        <footer><span class="ava">TG</span><span><b>Thainá Gomes</b><small>Avaliação no Google</small></span><span class="stars" aria-label="5 estrelas">★★★★★</span></footer>
+      </blockquote>
+      <blockquote class="deck__card">
+        <p>“Ótima fisioterapeuta! 🥰 🫶”</p>
+        <footer><span class="ava">LL</span><span><b>Luísa Larisse</b><small>Avaliação no Google</small></span><span class="stars" aria-label="5 estrelas">★★★★★</span></footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONVÊNIOS ============ -->
+<section class="plans" aria-labelledby="plansTitle">
+  <h2 class="plans__title" id="plansTitle">Atendemos convênios e particular</h2>
+  <div class="plans__marquee" aria-hidden="true">
+    <div class="plans__row">
+      <span>AFFEGO</span><span>Allianz Saúde</span><span>ANAFE Saúde</span><span>ASETE</span><span>ASSEFAZ</span><span>e outros convênios</span>
+      <span>AFFEGO</span><span>Allianz Saúde</span><span>ANAFE Saúde</span><span>ASETE</span><span>ASSEFAZ</span><span>e outros convênios</span>
+    </div>
+  </div>
+  <p class="plans__note">A cobertura varia por unidade. Informe o seu convênio no agendamento e confirmamos antes da sua primeira sessão.</p>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="final" aria-labelledby="finalTitle">
+  <div class="final__inner">
+    <h2 class="final__title" id="finalTitle">Seu próximo movimento começa com uma avaliação.</h2>
+    <p class="lead">Responda quatro perguntas rápidas e continue a conversa com a nossa equipe no WhatsApp.</p>
+    <button class="btn btn--amber btn--xl" data-open-form>Começar agendamento</button>
+  </div>
+  <span class="final__dot" aria-hidden="true"></span>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="foot__grid">
+    <div class="foot__brand">
+      <img src="img/logo.png" alt="Reactive Fisioterapia" width="160" height="59" loading="lazy">
+      <p>Reativando vidas e superando limites.</p>
+      <a href="https://www.instagram.com/reactivefisio/" target="_blank" rel="noopener" class="foot__ig">@reactivefisio no Instagram</a>
+    </div>
+    <div>
+      <h3>Telefones</h3>
+      <ul class="foot__list">
+        <li>Asa Norte, Mané e Riacho Fundo <a href="tel:+556130321884">(61) 3032-1884</a></li>
+        <li>Sudoeste <a href="tel:+556140428080">(61) 4042-8080</a></li>
+        <li>Taguatinga Norte <a href="tel:+556135634652">(61) 3563-4652</a></li>
+        <li>Taguatinga Sul <a href="tel:+556139674859">(61) 3967-4859</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Navegue</h3>
+      <ul class="foot__list">
+        <li><a href="#mapa">Onde dói</a></li>
+        <li><a href="#especialidades">Especialidades</a></li>
+        <li><a href="#lab">Lab de performance</a></li>
+        <li><a href="#unidades">Unidades</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot__legal">© 2026 Reactive Fisioterapia. CNPJ 30.405.505/0001-05.</p>
+</footer>
+
+<!-- ============ FLOATING WHATSAPP ============ -->
+<button class="wa-float" data-open-form aria-label="Falar com a Reactive no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.6L3.2 29l7-1.8c1.8 1 3.8 1.5 5.9 1.5 7 0 12.7-5.7 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6 0-5.8 4.8-10.5 10.7-10.5s10.6 4.7 10.6 10.5S21.9 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+  <span>Agendar pelo WhatsApp</span>
+</button>
+
+<!-- ============ MODAL FORM ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle" aria-hidden="true">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__box">
+    <button class="modal__close" data-close aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+
+    <div class="mform" id="mform">
+      <header class="mform__head">
+        <p class="mform__step" id="stepLabel">Pergunta 1 de 4</p>
+        <div class="mform__progress"><i id="progBar"></i><span class="mform__progdot" id="progDot"></span></div>
+      </header>
+
+      <form id="leadForm" novalidate>
+        <!-- STEP 1 -->
+        <fieldset class="fstep is-active" data-step="1">
+          <legend class="fstep__q" id="formTitle">O que traz você à Reactive?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="objetivo" value="Tratar uma dor ou lesão"><span>Tratar uma dor ou lesão</span></label>
+            <label class="opt"><input type="radio" name="objetivo" value="Reabilitação pré ou pós-cirurgia"><span>Reabilitação pré ou pós-cirurgia</span></label>
+            <label class="opt"><input type="radio" name="objetivo" value="Performance esportiva ou corrida"><span>Performance esportiva ou corrida</span></label>
+            <label class="opt"><input type="radio" name="objetivo" value="Pilates, RPG ou prevenção"><span>Pilates, RPG ou prevenção</span></label>
+            <label class="opt"><input type="radio" name="objetivo" value="Saúde da mulher (gestação, pós-parto, pélvica)"><span>Saúde da mulher: gestação, pós-parto, pélvica</span></label>
+            <label class="opt"><input type="radio" name="objetivo" value="Fisioterapia neurológica ou para idosos"><span>Neurológica ou para idosos</span></label>
+          </div>
+          <p class="ferr" data-err="1">Escolha uma opção para continuar.</p>
+        </fieldset>
+
+        <!-- STEP 2 -->
+        <fieldset class="fstep" data-step="2">
+          <legend class="fstep__q">Qual região precisa de atenção?</legend>
+          <div class="opts opts--grid">
+            <label class="opt"><input type="radio" name="regiao" value="Coluna"><span>Coluna</span></label>
+            <label class="opt"><input type="radio" name="regiao" value="Ombro"><span>Ombro</span></label>
+            <label class="opt"><input type="radio" name="regiao" value="Joelho"><span>Joelho</span></label>
+            <label class="opt"><input type="radio" name="regiao" value="Quadril e pelve"><span>Quadril e pelve</span></label>
+            <label class="opt"><input type="radio" name="regiao" value="Pé e tornozelo"><span>Pé e tornozelo</span></label>
+            <label class="opt"><input type="radio" name="regiao" value="Cabeça e sistema nervoso"><span>Neurológico</span></label>
+            <label class="opt"><input type="radio" name="regiao" value="Corpo inteiro / recuperação"><span>Corpo inteiro</span></label>
+            <label class="opt"><input type="radio" name="regiao" value="Ainda não sei"><span>Ainda não sei</span></label>
+          </div>
+          <p class="ferr" data-err="2">Escolha uma região, ou marque “Ainda não sei”.</p>
+        </fieldset>
+
+        <!-- STEP 3 -->
+        <fieldset class="fstep" data-step="3">
+          <legend class="fstep__q">Onde e como prefere ser atendido?</legend>
+          <label class="field">
+            <span>Unidade</span>
+            <select name="unidade" id="fUnidade">
+              <option value="">Selecione a unidade</option>
+              <option>Asa Norte</option>
+              <option>Mané Garrincha</option>
+              <option>Sudoeste</option>
+              <option>Riacho Fundo I</option>
+              <option>Taguatinga Sul</option>
+              <option>Taguatinga Norte</option>
+              <option>Atendimento domiciliar</option>
+              <option>A mais próxima de mim</option>
+            </select>
+          </label>
+          <div class="opts opts--row">
+            <label class="opt"><input type="radio" name="pagamento" value="Convênio"><span>Convênio</span></label>
+            <label class="opt"><input type="radio" name="pagamento" value="Particular"><span>Particular</span></label>
+          </div>
+          <label class="field field--conv" id="convField">
+            <span>Qual convênio?</span>
+            <input type="text" name="convenio" placeholder="Ex.: Allianz Saúde" autocomplete="off">
+          </label>
+          <p class="ferr" data-err="3">Escolha a unidade e a forma de atendimento.</p>
+        </fieldset>
+
+        <!-- STEP 4 -->
+        <fieldset class="fstep" data-step="4">
+          <legend class="fstep__q">Para quem a nossa equipe responde?</legend>
+          <label class="field"><span>Seu nome</span><input type="text" name="nome" autocomplete="name" placeholder="Nome e sobrenome"></label>
+          <label class="field"><span>WhatsApp</span><input type="tel" name="telefone" autocomplete="tel" inputmode="numeric" placeholder="(61) 99999-9999"></label>
+          <div class="opts opts--row opts--three">
+            <label class="opt"><input type="radio" name="periodo" value="Manhã"><span>Manhã</span></label>
+            <label class="opt"><input type="radio" name="periodo" value="Tarde"><span>Tarde</span></label>
+            <label class="opt"><input type="radio" name="periodo" value="Noite"><span>Noite</span></label>
+          </div>
+          <p class="ferr" data-err="4">Preencha nome, um WhatsApp com DDD e o melhor período.</p>
+        </fieldset>
+
+        <div class="mform__nav">
+          <button type="button" class="btn btn--line" id="fBack">Voltar</button>
+          <button type="button" class="btn btn--amber" id="fNext">Continuar</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="done" id="done" hidden>
+      <svg class="done__check" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" class="done__circle"/>
+        <path d="M38 62 L54 77 L84 45" class="done__tick"/>
+      </svg>
+      <h3 class="done__title">Pronto, <span id="doneName">tudo certo</span>!</h3>
+      <p class="done__text">Abrimos o WhatsApp da Reactive com as suas respostas. É só enviar a mensagem para a equipe confirmar o seu horário.</p>
+      <div class="done__actions">
+        <a class="btn btn--wa btn--lg" id="waAgain" href="#" target="_blank" rel="noopener">Abrir o WhatsApp novamente</a>
+        <button class="btn btn--line btn--lg" id="redo">Refazer o formulário</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
