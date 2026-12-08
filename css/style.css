@@ -126,7 +126,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero__title{font-size:var(--fs-h1);font-weight:800;line-height:1;letter-spacing:-.03em}
 .hero__title .line{display:block;overflow:hidden;padding-bottom:.06em}
 .hero__title .word{display:inline-block}
-.word--outline{color:transparent;-webkit-text-stroke:2px var(--amber)}
+.word--outline{color:var(--amber)}
 .hero__lead{margin-top:1.8rem;font-size:var(--fs-md);color:var(--muted-d);max-width:44ch}
 .hero__actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem}
 
